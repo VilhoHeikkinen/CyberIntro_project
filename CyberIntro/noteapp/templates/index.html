@@ -13,5 +13,14 @@
             <input type="submit" value="Logout"/>
         </form>
 
+        <h2>Your notes</h2>
+
+        <table>
+            {% for note in notes %}
+            <tr>
+                <td>{{ note.title }}</td>
+                <a href="note/{{ note.id }}">View</a>
+            {% endfor %}
+        </table>
     </body>
 </html>
