@@ -18,9 +18,20 @@
         <table>
             {% for note in notes %}
             <tr>
-                <td>{{ note.title }}</td>
-                <a href="note/{{ note.id }}">View</a>
+                <td><a href="note/{{ note.id }}">{{ note.title }}</a></td>
+            </tr>
             {% endfor %}
         </table>
+
+        <h2>Add note</h2>
+
+        <form action='add/' method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="text" name="title" id="title"/>
+            <p></p>
+            <textarea name="content" id="content" rows="8" cols="50"></textarea>  
+            <p></p>
+            <input type="submit" value="Add"/>
+        </form>
     </body>
 </html>
