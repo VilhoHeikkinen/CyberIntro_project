@@ -17,7 +17,7 @@ def addView(request):
     n.save()
     return redirect('/')
 
-# Fix (1) Broken access control:
+# # Fix (1) Broken access control:
 # @login_required
 def noteView(request, noteid):
     note = Note.objects.get(pk=noteid)
@@ -26,11 +26,19 @@ def noteView(request, noteid):
     #     return redirect('/')
     return render(request, 'noteview.html', {'note': note})
 
-# Fix (1) Broken access control:
+# # Fix (1) Broken access control:
 # @login_required
 def deleteView(request):
-    note = Note.objects.get(pk=request.POST.get('id'))
-    # Fix (1) Broken access control:
+    # Fix (2) CSRF:
+    # if request.method == 'POST':
+    #     note = Note.objects.get(pk=request.POST.get('id'))
+    #     # # Fix (1) Broken access control:
+    #     # if note.owner == request.user:
+    #     #     note.delete()
+    #     note.delete()
+
+    note = Note.objects.get(pk=request.GET.get('id'))
+    # # Fix (1) Broken access control:
     # if note.owner == request.user:
     #     note.delete()
     note.delete()
