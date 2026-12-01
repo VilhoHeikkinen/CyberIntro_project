@@ -15,6 +15,11 @@
 
         <h2>Your notes</h2>
 
+        <form method="GET" action="/">
+            <input type="text" name="search" value="{{ request.GET.search }}">
+            <button type="submit">search</button>
+        </form>
+
         <table>
             {% for note in notes %}
             <tr>
