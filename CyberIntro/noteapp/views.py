@@ -43,10 +43,11 @@ def registerView(request):
         #     return render(request, 'register.html', {'error': error.messages})
         
         # # Fix (4) Cryptographic failure
-        # User.objects.create_user(username=username, password=password)
+        User.objects.create_user(username=username, password=password)
         
-        user = User(username=username, password=password)
-        user.save()
+        # Cryptographic failure flaw. Uncomment the next two lines and comment line 46 to demonstrate the flaw.
+        # user = User(username=username, password=password)
+        # user.save()
         
         return redirect('/login')
     
