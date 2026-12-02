@@ -15,6 +15,7 @@ def index(request):
         # # Fix (3) Injection:
         # notes = Note.objects.filter(owner=request.user, title__icontains=search)
         
+        ### COMMENT OUT WHEN TESTING INJECTION FIX
         query = ("SELECT * FROM noteapp_note WHERE owner_id = %s AND title LIKE '%%" + search + "%%'")
         notes = []
         with connection.cursor() as cursor:
@@ -63,7 +64,7 @@ def addView(request):
 # @login_required
 def noteView(request, noteid):
     note = Note.objects.get(pk=noteid)
-    # Fix (1) Broken access control:
+    # # Fix (1) Broken access control:
     # if note.owner != request.user:
     #     return redirect('/')
     return render(request, 'noteview.html', {'note': note})
@@ -71,7 +72,7 @@ def noteView(request, noteid):
 # # Fix (1) Broken access control:
 # @login_required
 def deleteView(request):
-    # Fix (2) CSRF:
+    # # Fix (2) CSRF:
     # if request.method == 'POST':
     #     note = Note.objects.get(pk=request.POST.get('id'))
     #     # # Fix (1) Broken access control:
@@ -79,9 +80,12 @@ def deleteView(request):
     #     #     note.delete()
     #     note.delete()
 
+    ### COMMENT OUT WHEN TESTING CSRF FIX
     note = Note.objects.get(pk=request.GET.get('id'))
     # # Fix (1) Broken access control:
     # if note.owner == request.user:
     #     note.delete()
     note.delete()
+    ################
+    
     return redirect('/')
