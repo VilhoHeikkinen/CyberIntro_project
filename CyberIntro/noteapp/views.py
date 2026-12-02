@@ -44,7 +44,8 @@ def registerView(request):
         
         # # Fix (4) Cryptographic failure
         # User.objects.create_user(username=username, password=password)
-        
+
+        ## COMMENT OUT WHEN TESTING CRYPTOGRAPHIC FAILURE FIX
         user = User(username=username, password=password)
         user.save()
         
