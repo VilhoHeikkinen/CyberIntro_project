@@ -2,6 +2,9 @@ from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.db import connection
+from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from .models import Note
 
 # Create your views here.
@@ -21,11 +24,32 @@ def index(request):
                 note = Note(id=r[0], title=r[1], content=r[2], owner_id=r[3])
                 notes.append(note)
     else:
-    notes = Note.objects.filter(owner=request.user)
+        notes = Note.objects.filter(owner=request.user)
 
     # debug
     # print(notes)
     return render(request, 'index.html', {'notes': notes})
+
+def registerView(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        
+        # # Fix (5) Identification and Authentication Failures
+        # try:
+        #     validate_password(password)
+        # except ValidationError as error:
+        #     return render(request, 'register.html', {'error': error.messages})
+        
+        # # Fix (4) Cryptographic failure
+        # User.objects.create_user(username=username, password=password)
+        
+        user = User(username=username, password=password)
+        user.save()
+        
+        return redirect('/login')
+    
+    return render(request, 'register.html')
 
 @login_required
 def addView(request):

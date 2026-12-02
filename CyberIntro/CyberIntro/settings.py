@@ -90,6 +90,10 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        # # Fix (5) Identification and Authentication Failures
+        # 'OPTIONS': {
+        #     'min_length': 8
+        # }
     },
     {
         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
