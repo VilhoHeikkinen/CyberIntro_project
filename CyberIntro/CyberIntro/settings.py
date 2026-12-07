@@ -80,6 +80,12 @@ DATABASES = {
     }
 }
 
+PASSWORD_HASHERS = [
+    ## Fix (4) cryptographic failure
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "noteapp.hasher.PlainTextPasswordHasher",
+]
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

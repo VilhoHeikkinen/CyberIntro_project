@@ -5,6 +5,7 @@ from django.db import connection
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from django.contrib.auth.hashers import make_password
 from .models import Note
 
 # Create your views here.
@@ -43,11 +44,11 @@ def registerView(request):
         #     return render(request, 'register.html', {'error': error.messages})
         
         # # Fix (4) Cryptographic failure
-        User.objects.create_user(username=username, password=password)
+        # User.objects.create_user(username=username, password=password)
         
-        # Cryptographic failure flaw. Uncomment the next two lines and comment line 46 to demonstrate the flaw.
-        # user = User(username=username, password=password)
-        # user.save()
+        user = User(username=username, password=password)
+        user.password = make_password(password=password, hasher='plaintext')
+        user.save()
         
         return redirect('/login')
     
