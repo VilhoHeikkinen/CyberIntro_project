@@ -13,9 +13,8 @@
 
         <!-- Fix (2) CSRF: method="POST" added to the form -->
         <form action="/delete/">
-            <!-- Fix (2) CSRF: The CSRF flaw is fixed by adding {% csrf_token %}.
-                 The token is added here anyways since the delete-action won't work otherwise. -->
-            {% csrf_token %}
+            <!-- Fix (2) CSRF: adding {% csrf_token %} -->
+            <!-- {% csrf_token %} -->
             <input type="hidden" name="id" value="{{ note.id }}" />
             <input type="submit" value="Delete"/>
         </form>
